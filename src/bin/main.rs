@@ -400,7 +400,11 @@ async fn main(spawner: Spawner) {
                 bit_1246_0, bit_1246_1, analog_1118
             );
 
-            Timer::after(Duration::from_secs(1)).await;
+
+            // ==================================================================================================
+            // For simulation and safe use for 4 mechanical (potential-free/isolated) relay outputs
+            // ==================================================================================================
+            Timer::after(Duration::from_millis(2500)).await;
         }
 
         plc.disconnect();
