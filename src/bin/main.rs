@@ -403,6 +403,7 @@ async fn main(spawner: Spawner) {
 
             // ==================================================================================================
             // For simulation and safe use for 4 mechanical (potential-free/isolated) relay outputs
+            // Greater delays will propery not work. in WiFi mode there LOGO will timeout the connection.
             // ==================================================================================================
             Timer::after(Duration::from_millis(2500)).await;
         }
