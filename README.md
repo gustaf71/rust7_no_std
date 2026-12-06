@@ -27,7 +27,7 @@ rust7_no_std/
 ├── Cargo.toml
 ├── README.md
 └── src/
-    ├── lib.rs              # Exposes the no_std rust7_no_std module
+    ├── lib.rs              # Exposes the no_std client module
     ├── client.rs           # Async no_std Siemens S7 protocol client
     └── bin/
         └── main.rs         # ESP32-S3 Wi-Fi, Embassy-net, and PLC R/W loop
