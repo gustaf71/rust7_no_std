@@ -18,7 +18,7 @@ use esp_radio::wifi::{
     sta::StationConfig, AuthenticationMethodConfig, Config as WifiConfig, Interface,
     WifiController,
 };
-use s7_esp::rust7_no_std::{S7Client, S7_AREA_DB};
+use rust7_no_std::client::{S7Client, S7_AREA_DB};
 use static_cell::StaticCell;
 
 // Pass credentials at compile time:

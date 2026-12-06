@@ -5,8 +5,13 @@ rust-version = "1.95"
 version      = "0.1.0"
 
 [[bin]]
-name = "s7-esp"
+name = "rust7_no_std"
 path = "./src/bin/main.rs"
+
+[lib]
+name = "rust7_no_std"
+path = "src/lib.rs"
+
 
 [dependencies]
 esp-hal = { version = "~1.2.2", features = ["esp32s3", "unstable"] }
