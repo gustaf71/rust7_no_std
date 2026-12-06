@@ -23,12 +23,12 @@ It includes a custom `no_std` + `async` port of **Rust7** (originally by Davide 
 ## Project Structure
 
 ```text
-s7-esp/
+rust7_no_std/
 ├── Cargo.toml
 ├── README.md
 └── src/
     ├── lib.rs              # Exposes the no_std rust7_no_std module
-    ├── rust7_no_std.rs     # Async no_std Siemens S7 protocol client
+    ├── client.rs           # Async no_std Siemens S7 protocol client
     └── bin/
         └── main.rs         # ESP32-S3 Wi-Fi, Embassy-net, and PLC R/W loop
 ```
