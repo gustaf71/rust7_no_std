@@ -316,10 +316,13 @@ async fn main(spawner: Spawner) {
     loop {
         let mut socket = TcpSocket::new(stack, &mut rx_buffer, &mut tx_buffer);
         socket.set_timeout(Some(Duration::from_secs(3)));
+
+
         // ===========================================================
         // Keep TCP socket alive in the background while main sleeps
         // ===========================================================
         socket.set_keep_alive(Some(Duration::from_secs(3)));
+
 
         println!("Connecting TCP to Siemens LOGO! at {}:{}...", PLC_IP, S7_PORT);
         if let Err(e) = socket.connect((PLC_IP, S7_PORT)).await {
