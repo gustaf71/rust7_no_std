@@ -321,7 +321,7 @@ async fn main(spawner: Spawner) {
         // ===========================================================
         // Keep TCP socket alive in the background while main sleeps
         // ===========================================================
-        socket.set_keep_alive(Some(Duration::from_secs(3)));
+        socket.set_keep_alive(Some(Duration::from_millis(2500)));
 
 
         println!("Connecting TCP to Siemens LOGO! at {}:{}...", PLC_IP, S7_PORT);
