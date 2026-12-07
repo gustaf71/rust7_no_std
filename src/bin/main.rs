@@ -315,13 +315,13 @@ async fn main(spawner: Spawner) {
     // ==================================================================================================
     loop {
         let mut socket = TcpSocket::new(stack, &mut rx_buffer, &mut tx_buffer);
-        socket.set_timeout(Some(Duration::from_secs(3)));
+        socket.set_timeout(Some(Duration::from_secs(10)));
 
 
         // ===========================================================
         // Keep TCP socket alive in the background while main sleeps
         // ===========================================================
-        socket.set_keep_alive(Some(Duration::from_millis(2500)));
+        // socket.set_keep_alive(Some(Duration::from_millis(2500)));
 
 
         println!("Connecting TCP to Siemens LOGO! at {}:{}...", PLC_IP, S7_PORT);
@@ -410,9 +410,8 @@ async fn main(spawner: Spawner) {
 
             // ==================================================================================================
             // For simulation and safe use for 4 mechanical (potential-free/isolated) relay outputs
-            // Greater delays will propery not work. in WiFi mode there LOGO will timeout the connection.
             // ==================================================================================================
-            Timer::after(Duration::from_millis(3500)).await;
+            Timer::after(Duration::from_millis(5000)).await;
         }
 
         plc.disconnect();
